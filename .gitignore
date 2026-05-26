@@ -3,10 +3,18 @@ venv/
 .venv/
 env/
 
-# Archivos de Python compilados
+# Ignorar archivos temporales de Python
 __pycache__/
 *.pyc
+*.pyo
+.pytest_cache/
 
-# Datos y configuraciones locales
-.env
+# Datasets pesados (Evitar subir datos masivos)
+*.csv
+*.xlsx
+*.parquet
+
+# Ignorar configuraciones locales del sistema o de VS Code
 .vscode/
+.DS_Store
+Thumbs.db

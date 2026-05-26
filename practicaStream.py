@@ -89,7 +89,7 @@ elif opcion_menu == "3. Análisis Cualitativo":
     with col1:
         # Gráfico de barras de conteo
         fig, ax = plt.subplots(figsize=(8, 4))
-        sns.countplot(data=df, x=var_seleccionada, palette='viridis', ax=ax, order=df[var_seleccionada].value_counts().index)
+        sns.countplot(data=df, x=var_seleccionada, hue=var_seleccionada, palette='viridis', ax=ax, order=df[var_seleccionada].value_counts().index, legend=False)
         ax.set_title(f'Conteo por {var_seleccionada}')
         ax.set_ylabel('Cantidad de Empleados')
         plt.xticks(rotation=45)
@@ -114,7 +114,7 @@ elif opcion_menu == "4. Relaciones (Cuali vs Cuanti)":
         
     # Gráfico de Cajas (Boxplot) para ver la distribución numérica segmentada por categorías
     fig, ax = plt.subplots(figsize=(10, 5))
-    sns.boxplot(data=df, x=cuali, y=cuanti, palette='Set2', ax=ax)
+    sns.boxplot(data=df, x=cuali, y=cuanti, hue=cuali, palette='Set2', ax=ax, legend=False)
     ax.set_title(f'Distribución de {cuanti} agrupado por {cuali}', fontsize=14)
     st.pyplot(fig)
     
